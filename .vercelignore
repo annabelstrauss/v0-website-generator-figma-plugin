@@ -1,0 +1,16 @@
+# Figma plugin files (not needed for API deployment)
+code.ts
+ui.html
+manifest.json
+tsconfig.json
+README.md
+VERCEL_DEPLOYMENT.md
+
+# Node modules and build artifacts
+node_modules/
+*.js.map
+*.d.ts
+
+# Development files
+.git/
+.gitignore 

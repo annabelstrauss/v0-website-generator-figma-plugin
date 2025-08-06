@@ -1,0 +1,16 @@
+# Node
+*.log
+*.log.*
+node_modules
+
+out/
+dist/
+.vercel
+
+# Generated files
+code.js
+
+# Environment files
+.env
+.env.local
+.env.*.local

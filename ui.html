@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>v0 Website Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #333;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #18a0fb;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .status-card {
+      background: #f8f9fa;
+      border: 1px solid #e1e5e9;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .status-icon {
+      width: 24px;
+      height: 24px;
+      margin-right: 12px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .status-success {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .status-warning {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-info {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .sticky-note-text {
+      background: #fff;
+      border: 1px solid #e1e5e9;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 14px;
+      line-height: 1.4;
+      max-height: 100px;
+      overflow-y: auto;
+      word-wrap: break-word;
+    }
+
+    .button {
+      background: #18a0fb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+
+    .button:hover {
+      background: #0d8ce0;
+    }
+
+    .button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .button-secondary {
+      background: #f8f9fa;
+      color: #333;
+      border: 1px solid #e1e5e9;
+    }
+
+    .button-secondary:hover {
+      background: #e9ecef;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #e1e5e9;
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #18a0fb;
+      width: 0%;
+      transition: width 0.3s ease;
+      animation: progress-animation 2s infinite;
+    }
+
+    @keyframes progress-animation {
+      0% { width: 0%; }
+      50% { width: 70%; }
+      100% { width: 100%; }
+    }
+
+    .link-section {
+      margin-top: 20px;
+    }
+
+    .link-button {
+      display: block;
+      background: #f8f9fa;
+      border: 1px solid #e1e5e9;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 8px 0;
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      text-align: center;
+      transition: background-color 0.2s;
+    }
+
+    .link-button:hover {
+      background: #e9ecef;
+    }
+
+    .link-icon {
+      margin-right: 8px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .error-message {
+      color: #721c24;
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      border-radius: 4px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .success-message {
+      color: #155724;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-radius: 4px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .api-key-section {
+      background: #f8f9fa;
+      border: 1px solid #e1e5e9;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .api-key-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e1e5e9;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    .api-key-input:focus {
+      outline: none;
+      border-color: #18a0fb;
+      box-shadow: 0 0 0 2px rgba(24, 160, 251, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🚀 v0 Website Generator</div>
+      <div class="subtitle">Generate websites from FigJam sticky notes</div>
+    </div>
+
+    <div id="api-key-section" class="api-key-section">
+      <div style="display: flex; align-items: center; margin-bottom: 12px;">
+        <div class="status-icon status-info">🔑</div>
+        <div>
+          <strong>v0 API Key Required</strong><br>
+          <span style="font-size: 13px; color: #666;">Enter your v0 API key to get started</span>
+        </div>
+      </div>
+      <input 
+        type="password" 
+        id="api-key-input" 
+        placeholder="v1:your-api-key-here" 
+        class="api-key-input"
+      />
+      <button id="save-api-key-button" class="button">
+        Save API Key
+      </button>
+    </div>
+
+    <div id="status-card" class="status-card hidden">
+      <div id="status-content">
+        <div style="display: flex; align-items: center;">
+          <div class="status-icon status-info">ℹ️</div>
+          <div>
+            <strong>Select a sticky note</strong><br>
+            <span style="font-size: 13px; color: #666;">Click on a sticky note in FigJam to get started</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="generate-button" class="button" disabled>
+      Generate Website
+    </button>
+
+    <div id="sticky-note-section" class="hidden">
+      <div id="sticky-note-text" class="sticky-note-text"></div>
+    </div>
+
+    <div id="progress-section" class="hidden">
+      <div style="display: flex; align-items: center; margin-bottom: 12px;">
+        <div class="status-icon status-info">⏳</div>
+        <div>
+          <strong>Generating website...</strong><br>
+          <span id="progress-message" style="font-size: 13px; color: #666;">Please wait</span>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="url-section" class="hidden">
+      <div class="success-message">
+        <strong>Website generated successfully!</strong><br>
+        Your website has been created using v0.
+      </div>
+      
+      <div class="link-section">
+        <a id="chat-link" href="#" target="_blank" class="link-button">
+          <span class="link-icon">💬</span>
+          Open v0 Chat
+        </a>
+        <a id="demo-link" href="#" target="_blank" class="link-button">
+          <span class="link-icon">🌐</span>
+          View Website
+        </a>
+      </div>
+    </div>
+
+
+
+    <div id="error-section" class="hidden">
+      <div id="error-message" class="error-message"></div>
+      <button id="retry-button" class="button">
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // UI State Management
+    let currentStickyNoteText = '';
+    let currentChatId = '';
+
+    // DOM Elements
+    const apiKeySection = document.getElementById('api-key-section');
+    const apiKeyInput = document.getElementById('api-key-input');
+    const saveApiKeyButton = document.getElementById('save-api-key-button');
+    const statusCard = document.getElementById('status-card');
+    const statusContent = document.getElementById('status-content');
+    const stickyNoteSection = document.getElementById('sticky-note-section');
+    const stickyNoteText = document.getElementById('sticky-note-text');
+    const generateButton = document.getElementById('generate-button');
+    const progressSection = document.getElementById('progress-section');
+    const progressMessage = document.getElementById('progress-message');
+    const urlSection = document.getElementById('url-section');
+    const chatLink = document.getElementById('chat-link');
+    const demoLink = document.getElementById('demo-link');
+    const errorSection = document.getElementById('error-section');
+    const errorMessage = document.getElementById('error-message');
+    const retryButton = document.getElementById('retry-button');
+
+    // Event Listeners
+    saveApiKeyButton.addEventListener('click', () => {
+      const apiKey = apiKeyInput.value.trim();
+      if (!apiKey) {
+        alert('Please enter your v0 API key');
+        return;
+      }
+      if (!apiKey.startsWith('v1:')) {
+        alert('Please enter a valid v0 API key (should start with "v1:")');
+        return;
+      }
+      
+      // Send API key to plugin for storage
+      parent.postMessage({ 
+        pluginMessage: { 
+          type: 'set-api-key', 
+          apiKey: apiKey 
+        }
+      }, '*');
+      
+      // Hide API key section and show main interface
+      showMainInterface();
+    });
+
+    generateButton.addEventListener('click', () => {
+      if (currentStickyNoteText) {
+        generateWebsite();
+      }
+    });
+
+
+
+    retryButton.addEventListener('click', () => {
+      if (currentStickyNoteText) {
+        generateWebsite();
+      }
+    });
+
+    // UI State Functions
+    function showStickyNote(text) {
+      currentStickyNoteText = text;
+      generateButton.disabled = false;
+      generateButton.textContent = 'Generate Website';
+      
+      // Show the sticky note text in the status card
+      statusContent.innerHTML = `
+        <div style="display: flex; align-items: flex-start;">
+          <div class="status-icon status-success">✅</div>
+          <div style="flex: 1;">
+            <strong>Sticky note selected</strong><br>
+            <div class="sticky-note-text" style="margin-top: 8px; margin-bottom: 0;">${text}</div>
+          </div>
+        </div>
+      `;
+      
+      progressSection.classList.add('hidden');
+      errorSection.classList.add('hidden');
+      urlSection.classList.add('hidden');
+    }
+
+    function showStickyNoteText(text) {
+      // The text is already shown in the status card when sticky note is selected
+      // This function is now just for when the button is clicked to show it again
+      stickyNoteText.textContent = text;
+      stickyNoteSection.classList.remove('hidden');
+    }
+
+    function showNoStickyNote() {
+      currentStickyNoteText = '';
+      generateButton.disabled = true;
+      generateButton.textContent = 'Generate Website';
+      stickyNoteSection.classList.add('hidden');
+      progressSection.classList.add('hidden');
+      errorSection.classList.add('hidden');
+      urlSection.classList.add('hidden');
+      
+      // Show the status card with "Select a sticky note" message
+      statusCard.classList.remove('hidden');
+      statusContent.innerHTML = `
+        <div style="display: flex; align-items: center;">
+          <div class="status-icon status-info">ℹ️</div>
+          <div>
+            <strong>Select a sticky note</strong><br>
+            <span style="font-size: 13px; color: #666;">Click on a sticky note in FigJam to get started</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function showProgress() {
+      stickyNoteSection.classList.add('hidden');
+      progressSection.classList.remove('hidden');
+      errorSection.classList.add('hidden');
+      urlSection.classList.add('hidden');
+      statusCard.classList.add('hidden');
+    }
+
+    function showSuccess(chatUrl, demoUrl, chatId) {
+      currentChatId = chatId;
+      chatLink.href = chatUrl; // webUrl - opens the v0 chat
+      demoLink.href = demoUrl; // demoUrl - opens the generated website
+      
+      // Reset button
+      generateButton.disabled = false;
+      generateButton.textContent = 'Generate Website';
+      
+      progressSection.classList.add('hidden');
+      urlSection.classList.remove('hidden');
+      errorSection.classList.add('hidden');
+    }
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      
+      // Reset button
+      generateButton.disabled = false;
+      generateButton.textContent = 'Generate Website';
+      
+      progressSection.classList.add('hidden');
+      errorSection.classList.remove('hidden');
+      urlSection.classList.add('hidden');
+    }
+
+    function updateProgress(message) {
+      progressMessage.textContent = message;
+    }
+
+    function generateWebsite() {
+      // Log the text being sent to v0 API
+      console.log('=== GENERATING WEBSITE ===');
+      console.log('Sticky note text being sent to v0 API:', currentStickyNoteText);
+      console.log('Text length:', currentStickyNoteText.length);
+      console.log('========================');
+      
+      // Disable button during generation
+      generateButton.disabled = true;
+      generateButton.textContent = 'Generating...';
+      
+      // Show loading state
+      showProgress();
+      
+      // Send message to plugin to start generation
+      parent.postMessage({ 
+        pluginMessage: { 
+          type: 'generate-website', 
+          text: currentStickyNoteText 
+        }
+      }, '*');
+    }
+
+    // UI State Functions
+    function showMainInterface() {
+      apiKeySection.classList.add('hidden');
+      statusCard.classList.remove('hidden');
+      generateButton.classList.remove('hidden');
+      generateButton.disabled = true;
+    }
+
+    function showApiKeySection() {
+      apiKeySection.classList.remove('hidden');
+      statusCard.classList.add('hidden');
+      generateButton.classList.add('hidden');
+      progressSection.classList.add('hidden');
+      errorSection.classList.add('hidden');
+      urlSection.classList.add('hidden');
+    }
+
+    // Request stored API key from plugin
+    parent.postMessage({ 
+      pluginMessage: { 
+        type: 'get-api-key'
+      }
+    }, '*');
+
+    // Ensure button starts disabled
+    generateButton.disabled = true;
+
+    // Listen for messages from the plugin
+    window.onmessage = (event) => {
+      const message = event.data.pluginMessage;
+      
+      if (!message) return;
+
+      switch (message.type) {
+        case 'api-key-saved':
+          // API key was successfully saved, interface is already shown
+          break;
+          
+        case 'api-key-found':
+          // Stored API key found, show main interface
+          showMainInterface();
+          break;
+          
+        case 'no-api-key':
+          // No stored API key, show input section
+          showApiKeySection();
+          break;
+          
+        case 'sticky-note-detected':
+          showStickyNote(message.text);
+          break;
+          
+        case 'no-sticky-note':
+          showNoStickyNote();
+          break;
+          
+        case 'progress':
+          updateProgress(message.message);
+          break;
+          
+        case 'success':
+          showSuccess(message.chatUrl, message.demoUrl, message.chatId);
+          break;
+          
+        case 'error':
+          showError(message.message);
+          break;
+      }
+    };
+  </script>
+</body>
+</html> 
